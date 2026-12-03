@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "find-skills": {
+      "commit": "48b26c69ffee94fe2208b77230204f5200d76a80",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "stageshow": {
+      "commit": "299140fafd08df55a9c234e610c3f64af3f45531",
+      "computedHash": "faaf72b41c206b98da5788093eb07fcdceb80dee90b5dc6dd921048196279474",
+      "skillPath": "stageshow/SKILL.md",
+      "source": "benjitaylor/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

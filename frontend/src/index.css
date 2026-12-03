@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+:root {
+  --ada-bg: #080608;
+  --ada-surface: #0f0a0d;
+  --ada-surface-elevated: #170e13;
+  --ada-border: rgba(255, 255, 255, 0.09);
+  --ada-ink: #faf7f8;
+  --ada-muted: #a1999e;
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--ada-bg);
+    color: var(--ada-ink);
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Sora', 'Manrope', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Dark Crimson Heavenly Glow Hero Backdrop */
+.ada-crimson-hero {
+  background:
+    radial-gradient(65% 52% at 50% 0%, rgba(225, 29, 72, 0.24) 0%, rgba(136, 19, 55, 0.14) 45%, transparent 100%),
+    radial-gradient(50% 45% at 50% 58%, rgba(244, 63, 94, 0.18) 0%, rgba(190, 18, 60, 0.08) 55%, transparent 82%),
+    linear-gradient(180deg, #0b0508 0%, #14080d 52%, #080608 100%);
+}
+
+/* Heavenly vertical light rays in warm crimson-white */
+.ada-heaven-rays {
+  background:
+    linear-gradient(90deg, transparent 22%, rgba(251, 113, 133, 0.06) 23%, transparent 24%),
+    linear-gradient(90deg, transparent 40%, rgba(255, 228, 230, 0.09) 42%, transparent 44%),
+    linear-gradient(90deg, transparent 49.4%, rgba(255, 241, 242, 0.16) 50%, transparent 50.6%),
+    linear-gradient(90deg, transparent 58%, rgba(251, 113, 133, 0.08) 59%, transparent 61%),
+    linear-gradient(90deg, transparent 76%, rgba(244, 63, 94, 0.06) 77%, transparent 78%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 60%, transparent 88%);
+}
+
+/* Subtle architectural grid */
+.ada-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 35%, #000 35%, transparent 100%);
+}
+
+@keyframes ambientDrift {
+  0%,
+  100% {
+    transform: translate(-50%, 0px) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-50%, -18px) scale(1.07);
+    opacity: 0.92;
+  }
+}
+
+.ada-ambient-orb {
+  animation: ambientDrift 9s ease-in-out infinite;
+}
+
+/* Restored Animated Outer Border Beam for AI Prompt Composer */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes borderBeamSpin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.ada-border-beam-wrap {
+  position: relative;
+  border-radius: 24px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(255, 255, 255, 0.06) 0deg,
+    rgba(255, 255, 255, 0.08) 245deg,
+    rgba(244, 63, 94, 0.7) 295deg,
+    rgba(255, 241, 242, 0.98) 328deg,
+    rgba(251, 146, 60, 0.6) 348deg,
+    rgba(255, 255, 255, 0.06) 360deg
+  );
+  animation: borderBeamSpin 5s linear infinite;
+  box-shadow:
+    0 24px 80px -20px rgba(0, 0, 0, 0.9),
+    0 0 46px -12px rgba(225, 29, 72, 0.28);
+}
+
+.ada-border-beam-wrap:focus-within {
+  animation-duration: 3s;
+  box-shadow:
+    0 28px 90px -18px rgba(0, 0, 0, 0.95),
+    0 0 60px -10px rgba(244, 63, 94, 0.42);
+}
+
+.ada-composer-inner {
+  border-radius: 22.5px;
+  background: linear-gradient(180deg, rgba(22, 13, 17, 0.95) 0%, rgba(12, 8, 10, 0.98) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* Reveal & Cursor Animations */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatCursorLeft {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(9px, -7px);
+  }
+}
+
+@keyframes floatCursorRight {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(-10px, 7px);
+  }
+}
+
+.animate-reveal-up {
+  opacity: 0;
+  animation: revealUp 0.75s var(--ease-fluid) forwards;
+}
+
+.animate-cursor-left {
+  animation: floatCursorLeft 6.5s ease-in-out infinite;
+}
+
+.animate-cursor-right {
+  animation: floatCursorRight 7.2s ease-in-out infinite;
+}
+
+/* Bento Crazy Hover: Crimson-White Spotlight + 3D Lift + Top Edge Shimmer */
+.bento-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.45s var(--ease-fluid),
+    border-color 0.45s var(--ease-fluid),
+    box-shadow 0.45s var(--ease-fluid);
+}
+
+.bento-spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(244, 63, 94, 0.11),
+    rgba(255, 228, 230, 0.05) 38%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.bento-spotlight-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 75%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(251, 113, 133, 0.85), transparent);
+  transition: left 0.75s var(--ease-fluid);
+  pointer-events: none;
+}
+
+.bento-spotlight-card:hover {
+  transform: translateY(-6px) scale(1.008);
+  border-color: rgba(251, 113, 133, 0.35);
+  box-shadow:
+    0 26px 60px -20px rgba(0, 0, 0, 0.92),
+    0 0 38px -14px rgba(225, 29, 72, 0.25);
+}
+
+.bento-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.bento-spotlight-card:hover::after {
+  left: 125%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal-up,
+  .animate-cursor-left,
+  .animate-cursor-right,
+  .ada-ambient-orb,
+  .ada-border-beam-wrap {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
